@@ -47,7 +47,7 @@ final class ProjectCopySeeder {
    * First selection of featured outputs per hub (December 2026), in order, by source key:
    * policy briefs and high-level reports for which the hub is a main actor (consortium
    * feedback: lead with the most accessible outputs). Cities has only two, so its third
-   * slot is D3.4, the cities data products.
+   * slot is the journal article on carbon offsetting in city climate action.
    */
   private const HUB_FEATURED = [
     'business' => [
@@ -58,7 +58,7 @@ final class ProjectCopySeeder {
     'cities' => [
       'bridging-levels-advancing-climate-action-through-multilevel-governance-and-local-leadership',
       'net-zero-stocktake-2025',
-      'd3.4',
+      'carbon-offsetting-in-city-climate-action-role-determinants-and-characteristics',
     ],
     'regulators' => [
       'using-international-carbon-credits-towards-the-eu-2040-climate-target',
