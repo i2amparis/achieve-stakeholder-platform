@@ -70,7 +70,8 @@ A hub's pinned featured outputs (Actor `field_featured_outputs`, up to three, se
 administrators) come before that rule.
 
 **Content types:** Output (one type for deliverables, milestones and
-publications), Visual, Webinar, Roadmap, Feedback prompt, Feedback response,
+publications), Visual, Webinar, Roadmap, Feature page (a tool or database such as
+CoAct, shown as a short note on the hubs it lists), Feedback prompt, Feedback response,
 plus the Actor, Principle, Dimension, Region, Output type and Partner
 taxonomies. Field-by-field mapping from spreadsheet columns is in
 `docs/content-model.md`.
@@ -85,8 +86,15 @@ glossary. Until then, roadmaps show as "in preparation".
 
 `/`, `/actors/[actor]`, `/principles`, `/principles/[principle]`, `/roadmaps`,
 `/roadmaps/[actor]`, `/library`, `/library/[slug]`, `/have-your-say`,
-`/have-your-say/thank-you`, `/about`, `/privacy`, `/cookies`, `/accessibility`,
+`/have-your-say/thank-you`, `/coact`, `/about`, `/privacy`, `/cookies`, `/accessibility`,
 `/legal-notice`.
+
+Main menu: Home, Actor hubs (the five hubs as sub-items), Integrity principles, Library,
+Have your say, About. Roadmaps have no menu or footer item (each hub links to its roadmap). The footer's
+"Explore" column links to `/coact`.
+
+**Naming:** the `ccis` hub is "Cooperative climate initiatives" in titles, menus, cards and
+the home page. Use "CCIs" only in longer texts, after the full name has introduced it.
 
 Output slugs are set once, at first import, and never regenerated (editors may
 change them in Drupal):
@@ -126,7 +134,7 @@ have a shareable URL (for example `/library?actor=cities&principle=p2`).
     `/api/achieve/signup` with the `X-Achieve-Secret` header; the endpoint applies the same
     rules as the website forms.
 - Content model: taxonomies `actor`, `principle`, `dimension`, `region`, `output_type`,
-  `partner`; content types `output`, `webinar`, `roadmap`, `page`, `feedback_prompt`;
+  `partner`; content types `output`, `webinar`, `roadmap`, `page`, `feature`, `feedback_prompt`;
   Paragraphs `actor_message`, `format`, `relation`, `milestone`, `recommendation`,
   `glossary_term`; media type `infographic`. Ordered tags are multi-value reference fields
   (Drupal keeps the order); "workflow state" is the node's published status. Mapping in
@@ -165,8 +173,9 @@ have a shareable URL (for example `/library?actor=cities&principle=p2`).
 - Locales: English at the root; `es`/`pt-br` are routed under `/[lang]` once enabled in
   `web/src/lib/i18n/locales.ts`.
 - Project copy that is not in the sheet (feedback prompts, hub descriptions and intros, roadmap
-  records, the first featured outputs per hub) is seeded by `drush achieve:seed` (idempotent; never
-  overwrites edits; featured outputs are seeded once per hub, so an emptied selection stays empty).
+  records, the first featured outputs per hub, the CoAct feature page) is seeded by `drush achieve:seed` (idempotent; never
+  overwrites edits; featured outputs are seeded once per hub, so an emptied selection stays empty;
+  a feature page is created once, then editors own it).
 
 ## Import rules (`scripts/import`)
 

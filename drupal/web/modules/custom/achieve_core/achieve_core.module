@@ -89,7 +89,7 @@ function achieve_core_node_access(NodeInterface $node, string $operation, Accoun
  */
 function achieve_core_entity_bundle_field_info_alter(array &$fields, EntityTypeInterface $entity_type, string $bundle) {
   $unique = [
-    'node' => ['output' => ['field_slug', 'field_code', 'field_source_key'], 'page' => ['field_slug'], 'feedback_prompt' => ['field_key'], 'webinar' => ['field_url']],
+    'node' => ['output' => ['field_slug', 'field_code', 'field_source_key'], 'page' => ['field_slug'], 'feature' => ['field_slug'], 'feedback_prompt' => ['field_key'], 'webinar' => ['field_url']],
     'taxonomy_term' => ['actor' => ['field_slug'], 'principle' => ['field_slug', 'field_code'], 'dimension' => ['field_slug'], 'region' => ['field_slug'], 'output_type' => ['field_slug'], 'partner' => ['field_code']],
     'media' => ['infographic' => ['field_filename']],
   ];

@@ -1,0 +1,11 @@
+uuid: 02c6bdf0-c25d-4554-b069-cdfe9cd296b3
+langcode: en
+status: true
+dependencies: {  }
+name: 'Feature page'
+type: feature
+description: 'A page about a tool or database (such as the CoAct Database), with a link to it, curated outputs and a feedback prompt. Shown as a short note on the hubs it is linked to.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

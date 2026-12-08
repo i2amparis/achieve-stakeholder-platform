@@ -1,0 +1,25 @@
+uuid: 3438432c-2a66-40cc-8ee9-0e356712d321
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_references
+    - node.type.feature
+    - node.type.output
+id: node.feature.field_references
+field_name: field_references
+entity_type: node
+bundle: feature
+label: 'Related outputs'
+description: 'Shown in this order.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      output: output
+    auto_create: false
+field_type: entity_reference

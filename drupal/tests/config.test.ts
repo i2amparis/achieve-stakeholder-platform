@@ -54,6 +54,16 @@ describe('Drupal config', () => {
 		expect(yml('user.role.editor').permissions).not.toContain('edit terms in actor');
 	});
 
+	it('has feature pages that editors can edit but not create or delete', () => {
+		expect(yml('node.type.feature').type).toBe('feature');
+		const perms: string[] = yml('user.role.editor').permissions;
+		expect(perms).toContain('edit any feature content');
+		expect(perms.filter((p) => /(create|delete).*feature/.test(p))).toEqual([]);
+		expect(yml('field.field.node.feature.field_references').settings.handler_settings.target_bundles).toEqual({ output: 'output' });
+		expect(yml('field.field.node.feature.field_actors').settings.handler_settings.target_bundles).toEqual({ actor: 'actor' });
+		expect(yml('field.storage.node.field_placement').settings.allowed_values.map((v: { value: string }) => v.value)).toContain('feature_page');
+	});
+
 	it('keeps database settings out of the tracked settings.php', () => {
 		// The installer writes $databases into settings.php when it can; on a server that would
 		// override settings.local.php (and put credentials in a tracked file).

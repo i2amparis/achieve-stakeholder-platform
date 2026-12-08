@@ -49,6 +49,13 @@
 				{:else if a.description}
 					<p class="lede" style="margin-top: 20px;">{a.description}.</p>
 				{/if}
+				{#each data.features as f (f.slug)}
+					<aside class="feature-note" aria-labelledby="feature-{f.slug}">
+						<h2 id="feature-{f.slug}" class="h3">{f.title}</h2>
+						<p>{f.summary}</p>
+						<a href={h(`/${f.slug}`)}>About {f.title.replace(/^The /, 'the ')}</a>
+					</aside>
+				{/each}
 			</div>
 			<dl class="stats panel side">
 				<div><dt>Published</dt><dd>{data.counts.published}</dd></div>
@@ -62,7 +69,7 @@
 {#if data.groups.length}
 	<section class="section" aria-labelledby="msg-title">
 		<div class="wrap">
-			<h2 id="msg-title" class="h2">What ACHIEVE has found for {a.name.toLowerCase() === 'ccis' ? 'CCIs' : a.name.toLowerCase()}</h2>
+			<h2 id="msg-title" class="h2">What ACHIEVE has found for {a.name.toLowerCase()}</h2>
 			<p class="intro" style="margin-top: 10px; font-size: 18px;">Key messages from across our reports and articles, grouped by the main integrity principle of each output. Each links to the output it comes from.</p>
 			<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px 48px;">
 				{#each data.groups as g (g.code)}

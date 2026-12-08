@@ -3,7 +3,7 @@ import { HUB_FEATURED } from '#lib/config.ts';
 import { principleLabel } from '#lib/format.ts';
 import { href, localeFromParam } from '#lib/i18n/locales.ts';
 import { applyFilters, chipOptions, emptyFilters, hubOrder, parseFilters, sortCards, toQuery, type Filters } from '#lib/library/filters.ts';
-import { getActorMessages, getCards, getPrompt, getRoadmap, getTaxonomies } from '#lib/server/content.ts';
+import { getActorMessages, getCards, getFeatures, getPrompt, getRoadmap, getTaxonomies } from '#lib/server/content.ts';
 import { feedbackAction } from '#lib/server/feedback.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -15,12 +15,12 @@ export const load: PageServerLoad = async ({ params, url, parent }) => {
 	const actor = tax.actors.find((a) => a.slug === params.actor);
 	if (!actor || !actor.isHub) error(404, 'Actor hub not found');
 
-	const [messages, roadmap, prompt] = await Promise.all([getActorMessages(actor.slug), getRoadmap(actor.slug), getPrompt('actor_hub', locale)]);
+	const [messages, roadmap, prompt, features] = await Promise.all([getActorMessages(actor.slug), getRoadmap(actor.slug), getPrompt('actor_hub', locale), getFeatures(locale)]);
 	const mine = cards.filter((c) => c.actors.includes(actor.slug));
 	const published = mine.filter((c) => c.status === 'published');
 	const upcoming = sortCards(mine.filter((c) => c.status === 'upcoming'), 'old');
 
-	// Actors without a hub that are shown here as a filter chip (Finance on Business and CCIs).
+	// Actors without a hub that are shown here as a filter chip (Finance on Business and Cooperative climate initiatives).
 	const subActors = tax.actors.filter((a) => !a.isHub && a.shownIn.includes(actor.slug));
 	const f = parseFilters(url.searchParams, {
 		principle: tax.principles.map((p) => p.code),
@@ -73,6 +73,7 @@ export const load: PageServerLoad = async ({ params, url, parent }) => {
 		roadmap,
 		groups,
 		prompt,
+		features: features.filter((f) => f.hubs.includes(actor.slug)).map((f) => ({ slug: f.slug, title: f.title, summary: f.summary })),
 		principleChips,
 		dimensionChips,
 		subChips,
