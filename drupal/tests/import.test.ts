@@ -34,7 +34,7 @@ const output = async (slug: string, include = '') =>
 	(await (await fetch(`${URL}/jsonapi/node/output?filter[field_slug]=${slug}${include ? `&include=${include}` : ''}`)).json()) as any;
 const publicCount = async () => (await (await fetch(`${URL}/jsonapi/node/output?page[limit]=50`)).json()).data.length;
 
-describe.skipIf(!reachable)('drush achieve:import', () => {
+describe.skipIf(!reachable)('drush achieve:import', { timeout: 30_000 }, () => {
 	let model: any;
 	const copy = () => structuredClone(model);
 	const d22 = (m: any) => m.outputs.find((o: any) => o.slug === 'd2-2');

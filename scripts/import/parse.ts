@@ -133,17 +133,32 @@ export function parseAltText(v: string | null | undefined, files: string[]): { a
 	return { alt, unmatched };
 }
 
-/** Plain text with blank-line paragraphs → simple HTML. Single line breaks (PDF wrapping) become spaces. */
+/**
+ * Plain text with blank-line paragraphs → simple HTML. Single line breaks (PDF wrapping) become
+ * spaces. Lines starting with "•" become a bulleted list; a line without "•" after a bullet
+ * continues that item.
+ */
 export function toHtml(v: string | null | undefined): string | null {
 	if (blank(v)) return null;
 	const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-	return v!
-		.replace(/\r\n/g, '\n')
-		.split(/\n\s*\n/)
-		.map((p) => clean(p))
-		.filter(Boolean)
-		.map((p) => `<p>${esc(p)}</p>`)
-		.join('\n');
+	const BULLET = /^\s*•\s*/;
+	const block = (b: string): string[] => {
+		const out: string[] = [];
+		let text: string[] = [];
+		let items: string[] | null = null;
+		for (const line of b.split('\n')) {
+			if (BULLET.test(line)) {
+				if (text.length) out.push(`<p>${esc(clean(text.join(' ')))}</p>`), (text = []);
+				(items ??= []).push(line.replace(BULLET, ''));
+			} else if (items) items[items.length - 1] += ` ${line}`;
+			else text.push(line);
+		}
+		if (text.length) out.push(`<p>${esc(clean(text.join(' ')))}</p>`);
+		const li = (items ?? []).map((i) => clean(i)).filter(Boolean);
+		if (li.length) out.push(`<ul>${li.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`);
+		return out.filter((h) => h !== '<p></p>');
+	};
+	return v!.replace(/\r\n/g, '\n').split(/\n\s*\n/).flatMap(block).join('\n') || null;
 }
 
 const STOP = new Set(['a', 'an', 'the', 'and', 'or', 'of', 'for', 'to', 'in', 'on', 'with', 'by', 'towards', 'through', 'from', 'at']);
