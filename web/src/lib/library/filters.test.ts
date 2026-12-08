@@ -103,6 +103,11 @@ describe('ordering', () => {
 		expect(ids(hubOrder(cards, 'cities'))).toEqual([1, 4, 3, 2]);
 	});
 
+	it("puts a hub's featured outputs first, in their order, skipping any not in the list", () => {
+		expect(ids(hubOrder(cards, 'cities', [2, 99, 4]))).toEqual([2, 4, 1, 3]);
+		expect(ids(hubOrder(cards.filter((c) => c.id !== 2), 'cities', [2, 4]))).toEqual([4, 1, 3]);
+	});
+
 	it('puts explicit relations first, then items sharing the first actor and a principle', () => {
 		expect(ids(related(cards[0], cards, [3]))).toEqual([3, 4]);
 	});

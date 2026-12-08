@@ -83,6 +83,16 @@ export function relIds(r: Resource, field: string): string[] {
 	return (Array.isArray(d) ? d : [d]).filter((x) => x.id !== 'missing' && x.id !== 'virtual').map((x) => x.id);
 }
 
+/** Drupal ids (nid/tid) of a relationship, in order, from JSON:API's `drupal_internal__target_id`. */
+export function relTargetIds(r: Resource, field: string): number[] {
+	const d = r.relationships[field]?.data;
+	if (!d) return [];
+	return (Array.isArray(d) ? d : [d])
+		.filter((x) => x.id !== 'missing' && x.id !== 'virtual')
+		.map((x) => Number((x as { meta?: Record<string, unknown> }).meta?.drupal_internal__target_id))
+		.filter((n) => Number.isInteger(n) && n > 0);
+}
+
 /** Send a feedback response or sign-up to Drupal. Returns false if Drupal refused it. */
 export async function write(kind: 'feedback' | 'signup', payload: object): Promise<boolean> {
 	if (!DRUPAL_FEEDBACK_SECRET) throw new Error('DRUPAL_FEEDBACK_SECRET is not set');

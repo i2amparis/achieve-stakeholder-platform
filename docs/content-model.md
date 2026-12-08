@@ -9,7 +9,7 @@ The platform launches with 35 outputs from *ACHIEVE\_CDE\_Content\_v6.xlsx*: 15 
 Rules the model follows:
 
 - **Actors are the primary axis.** They drive the main menu, the hubs and the default filter. Principles are the secondary axis: they cut across actors and appear as filters and on their own pages.
-- **Tags are ordered.** The spreadsheet puts the most relevant value first; the platform keeps that order. The first actor decides which hub features an item; the first principle decides its colour on cards.
+- **Tags are ordered.** The spreadsheet puts the most relevant value first; the platform keeps that order. The first actor decides which hub features an item (unless the hub pins its own featured outputs); the first principle decides its colour on cards.
 - **Only public items are imported.** Rows with `Dissemination Level = Classified` (9) or `CDE content = No` (37) never reach the CMS.
 - **The spreadsheet stays the source of truth until launch.** Each column maps to one CMS field (see Content types); after launch, editors work in the CMS and the sheet is retired or exported back for EU reporting.
 
@@ -123,7 +123,7 @@ Import-only and EU-reporting columns stay out of the CMS or sit in a hidden admi
 The actor tag decides where a visitor enters; the principle tag decides how they narrow down. Every hub and principle page is a saved library query, so each filtered view has its own shareable URL (`/library?actor=cities&principle=p2`).
 
 1. **Main menu.** "Who are you?" lists the five actors and opens `/actors/<slug>`.
-2. **Actor hub.** Lists every Output whose `actors` include the hub's actor. Outputs where it is the *first* actor fill the three featured slots, newest first. The key-messages block pulls that actor's line from `actor_messages` across all outputs.
+2. **Actor hub.** Lists every Output whose `actors` include the hub's actor. The hub's featured outputs (`featured_outputs` on the Actor, up to three, set by administrators) come first, in their set order; outputs where it is the *first* actor fill the remaining slots, newest first. With a filter chip active, only featured outputs that match it come first. The key-messages block pulls that actor's line from `actor_messages` across all outputs.
 3. **Principle chips on a hub.** P1–P4 filter the list in place and show counts. Picking a principle reveals its five dimension chips. Chips with no items are hidden, not greyed.
 4. **Principle page.** The inverse view: outputs tagged with the principle, grouped under the five actors, with dimension chips as the filter.
 5. **Actor × principle grid** (`/principles`). Twenty cells, each with a count and a link to the filtered library.
@@ -234,7 +234,7 @@ and the agreed changes in "Data model as built" still apply; this is how they ma
 
 | Model | Drupal |
 | --- | --- |
-| Actor, Principle, Dimension, Region, Output type, Partner | Taxonomy vocabularies `actor` (`field_slug`, `field_is_hub`, `field_shown_in`, `field_intro`), `principle` (`field_code`, `field_slug`, `field_short_name`), `dimension` (`field_slug`, `field_principle`), `region`, `output_type` (`field_slug`), `partner` (`field_code`, `field_website`) |
+| Actor, Principle, Dimension, Region, Output type, Partner | Taxonomy vocabularies `actor` (`field_slug`, `field_is_hub`, `field_shown_in`, `field_intro`, `field_featured_outputs`), `principle` (`field_code`, `field_slug`, `field_short_name`), `dimension` (`field_slug`, `field_principle`), `region`, `output_type` (`field_slug`), `partner` (`field_code`, `field_website`) |
 | Output | Content type `output`; fields as in the Output table, prefixed `field_` (`field_status` = research status; the node's published status = visible on the site) |
 | Ordered actors, principles, dimensions, regions, contributors | Multi-value term reference fields; the value order is the tag order |
 | Key messages, other formats, typed relations | Paragraphs `actor_message`, `format`, `relation` |

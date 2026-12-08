@@ -3,14 +3,17 @@
 namespace Drupal\achieve_core\Import;
 
 use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\State\StateInterface;
 
 /**
  * Seeds project copy that is not in the content sheet: feedback prompts (draft wording
  * from docs/content-model.md), the five roadmap records ("in preparation") and hub
- * descriptions and intros from the platform screens.
+ * descriptions and intros from the platform screens, and the first selection of featured
+ * outputs on each hub.
  *
  * Idempotent and non-destructive: creates missing records and fills empty fields only,
- * never overwriting what editors changed.
+ * never overwriting what editors changed. Featured outputs are seeded once per hub (recorded
+ * in state), so a selection that an administrator later empties stays empty.
  */
 final class ProjectCopySeeder {
 
@@ -40,7 +43,44 @@ final class ProjectCopySeeder {
     'cities' => "<p>When is a city's climate pledge credible? We look at targets that add up, emissions data that can be checked, fair sharing of costs and benefits, and the careful use of carbon offsets.</p>",
   ];
 
-  public function __construct(private readonly EntityTypeManagerInterface $entityTypeManager) {}
+  /**
+   * First selection of featured outputs per hub (December 2026), in order, by source key:
+   * major deliverables and scientific publications for which the hub is a main actor.
+   */
+  private const HUB_FEATURED = [
+    'business' => [
+      'd1.3',
+      'assessing-and-validating-corporate-low-carbon-transition-strategies-a-comparative-analysis-of-approaches-and-methodologies',
+      'd2.4',
+    ],
+    'cities' => [
+      'd3.4',
+      'carbon-offsetting-in-city-climate-action-role-determinants-and-characteristics',
+      'd1.1',
+    ],
+    'regulators' => [
+      'd1.4',
+      'supporting-the-paris-agreement-through-international-cooperation-potential-contributions-institutional-robustness-and-progress-of-glasgow-climate-initiatives',
+      'assessing-the-robustness-of-the-action-agendas-of-the-rio-conventions',
+    ],
+    'carbon-markets' => [
+      'd2.2',
+      'carbon-offsetting-in-city-climate-action-role-determinants-and-characteristics',
+      'application-of-the-ccqi-methodology-for-assessing-the-quality-of-carbon-credits',
+    ],
+    'ccis' => [
+      'd1.1',
+      'd2.4',
+      'supporting-the-paris-agreement-through-international-cooperation-potential-contributions-institutional-robustness-and-progress-of-glasgow-climate-initiatives',
+    ],
+  ];
+
+  private const FEATURED_STATE = 'achieve_core.featured_outputs_seeded';
+
+  public function __construct(
+    private readonly EntityTypeManagerInterface $entityTypeManager,
+    private readonly StateInterface $state,
+  ) {}
 
   /**
    * @return array{created: string[], filled: string[]}
@@ -83,6 +123,28 @@ final class ProjectCopySeeder {
         $actor->set('field_intro', ['value' => self::HUB_INTROS[$slug], 'format' => 'basic_html']);
         $filled[] = "actor $slug: intro";
         $changed = TRUE;
+      }
+      $seeded = $this->state->get(self::FEATURED_STATE, []);
+      if (isset(self::HUB_FEATURED[$slug]) && !in_array($slug, $seeded, TRUE) && $actor->hasField('field_featured_outputs')) {
+        if ($actor->get('field_featured_outputs')->isEmpty()) {
+          $ids = [];
+          foreach (self::HUB_FEATURED[$slug] as $key) {
+            $found = $nodes->loadByProperties(['type' => 'output', 'field_source_key' => $key]);
+            if ($found) {
+              $ids[] = (int) reset($found)->id();
+            }
+          }
+          // Outputs not imported yet: try again on the next run.
+          if (count($ids) === count(self::HUB_FEATURED[$slug])) {
+            $actor->set('field_featured_outputs', $ids);
+            $filled[] = "actor $slug: featured outputs";
+            $changed = TRUE;
+            $this->state->set(self::FEATURED_STATE, [...$seeded, $slug]);
+          }
+        }
+        else {
+          $this->state->set(self::FEATURED_STATE, [...$seeded, $slug]);
+        }
       }
       if ($changed) {
         $actor->save();

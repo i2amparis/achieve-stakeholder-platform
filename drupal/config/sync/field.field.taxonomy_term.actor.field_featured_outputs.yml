@@ -1,0 +1,28 @@
+uuid: ef4a08f2-317b-4dbe-85b3-bfe282e9698e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_featured_outputs
+    - node.type.output
+    - taxonomy.vocabulary.actor
+id: taxonomy_term.actor.field_featured_outputs
+field_name: field_featured_outputs
+entity_type: taxonomy_term
+bundle: actor
+label: 'Featured outputs'
+description: 'Hubs only: up to three outputs shown first on the hub, in this order (drag to reorder). Only published outputs tagged with this actor are shown. Leave empty to show the newest outputs for which this actor comes first.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      output: output
+    sort:
+      field: title
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

@@ -6,10 +6,20 @@
 import { error } from '@sveltejs/kit';
 import { fold, type Card } from '#lib/library/filters.ts';
 import { DEFAULT_LOCALE, type Locale } from '#lib/i18n/locales.ts';
-import { q, read, relIds, type Resource } from './drupal.ts';
+import { q, read, relIds, relTargetIds, type Resource } from './drupal.ts';
 import { safeHtml } from './html.ts';
 
-export interface Actor { id: number; slug: string; name: string; isHub: boolean; description: string | null; intro: string | null; shownIn: string[] }
+export interface Actor {
+	id: number;
+	slug: string;
+	name: string;
+	isHub: boolean;
+	description: string | null;
+	intro: string | null;
+	shownIn: string[];
+	/** Hubs: output nids shown first, in order (field_featured_outputs). */
+	featured: number[];
+}
 export interface Principle { id: number; code: string; slug: string; name: string; shortName: string; dimensions: { slug: string; name: string }[] }
 export interface Term { id: number; slug: string; name: string }
 export interface Taxonomies {
@@ -54,7 +64,8 @@ async function taxonomyIndex(locale: Locale): Promise<TaxIndex> {
 		isHub: !!a.attributes.field_is_hub,
 		description: text(a.attributes.description),
 		intro: safeHtml(text(a.attributes.field_intro)),
-		shownIn: relIds(a, 'field_shown_in').map((id) => slugOf.get(id)!).filter(Boolean)
+		shownIn: relIds(a, 'field_shown_in').map((id) => slugOf.get(id)!).filter(Boolean),
+		featured: relTargetIds(a, 'field_featured_outputs')
 	}));
 	const dims = dimensions.map((d) => ({
 		id: d.attributes.drupal_internal__tid,

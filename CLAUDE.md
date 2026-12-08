@@ -66,6 +66,8 @@ Each has five dimensions (20 in total), listed in the spreadsheet's
 **Tag order matters.** Actor and principle tags are ordered, most relevant
 first. Store the order (sort field on the junction table). The first actor
 decides which hub features an item; the first principle sets the card colour.
+A hub's pinned featured outputs (Actor `field_featured_outputs`, up to three, set by
+administrators) come before that rule.
 
 **Content types:** Output (one type for deliverables, milestones and
 publications), Visual, Webinar, Roadmap, Feedback prompt, Feedback response,
@@ -163,7 +165,8 @@ have a shareable URL (for example `/library?actor=cities&principle=p2`).
 - Locales: English at the root; `es`/`pt-br` are routed under `/[lang]` once enabled in
   `web/src/lib/i18n/locales.ts`.
 - Project copy that is not in the sheet (feedback prompts, hub descriptions and intros, roadmap
-  records) is seeded by `drush achieve:seed` (idempotent; never overwrites edits).
+  records, the first featured outputs per hub) is seeded by `drush achieve:seed` (idempotent; never
+  overwrites edits; featured outputs are seeded once per hub, so an emptied selection stays empty).
 
 ## Import rules (`scripts/import`)
 

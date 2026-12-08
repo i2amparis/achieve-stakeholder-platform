@@ -141,12 +141,14 @@ export function chipOptions(cards: Card[], f: Filters, facet: Facet, order: stri
 }
 
 /**
- * Hub ordering (docs/content-model.md): outputs where the hub's actor is the first
- * actor are featured, newest first; the rest follow, newest first.
+ * Hub ordering (docs/content-model.md): the hub's featured outputs first, in their set order
+ * (those present in `cards`, i.e. published and matching the current filters); then outputs
+ * where the hub's actor is the first actor, newest first; then the rest, newest first.
  */
-export function hubOrder(cards: Card[], actor: string): Card[] {
-	const newest = sortCards(cards, 'new');
-	return [...newest.filter((c) => c.actors[0] === actor), ...newest.filter((c) => c.actors[0] !== actor)];
+export function hubOrder(cards: Card[], actor: string, featured: number[] = []): Card[] {
+	const pinned = featured.map((id) => cards.find((c) => c.id === id)).filter((c): c is Card => !!c);
+	const newest = sortCards(cards.filter((c) => !pinned.includes(c)), 'new');
+	return [...pinned, ...newest.filter((c) => c.actors[0] === actor), ...newest.filter((c) => c.actors[0] !== actor)];
 }
 
 /**

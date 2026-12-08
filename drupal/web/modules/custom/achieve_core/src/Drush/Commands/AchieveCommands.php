@@ -6,6 +6,7 @@ use Drupal\achieve_core\Import\ContentImporter;
 use Drupal\achieve_core\Import\ProjectCopySeeder;
 use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\State\StateInterface;
 use Drush\Attributes as CLI;
 use Drush\Commands\AutowireTrait;
 use Drush\Commands\DrushCommands;
@@ -20,6 +21,7 @@ final class AchieveCommands extends DrushCommands {
   public function __construct(
     private readonly EntityTypeManagerInterface $entityTypeManager,
     private readonly TimeInterface $time,
+    private readonly StateInterface $state,
   ) {
     parent::__construct();
   }
@@ -62,7 +64,7 @@ final class AchieveCommands extends DrushCommands {
    */
   #[CLI\Command(name: 'achieve:seed')]
   public function seed(): int {
-    $result = (new ProjectCopySeeder($this->entityTypeManager))->seed();
+    $result = (new ProjectCopySeeder($this->entityTypeManager, $this->state))->seed();
     $this->output()->writeln('Created: ' . ($result['created'] ? implode(', ', $result['created']) : 'none'));
     $this->output()->writeln('Filled:  ' . ($result['filled'] ? implode(', ', $result['filled']) : 'none'));
     return self::EXIT_SUCCESS;
