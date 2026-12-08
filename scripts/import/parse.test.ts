@@ -113,6 +113,8 @@ describe('other cells', () => {
 	});
 	it('turn text into paragraphs, joining PDF line wraps', () => {
 		expect(toHtml('First line\nwraps here.\n\nSecond <para> & more.')).toBe('<p>First line wraps here.</p>\n<p>Second &lt;para&gt; &amp; more.</p>');
+		expect(toHtml('Key findings:\n• One\nwraps on.\n• Two & more.\n\nAfter.')).toBe('<p>Key findings:</p>\n<ul><li>One wraps on.</li><li>Two &amp; more.</li></ul>\n<p>After.</p>');
+		expect(toHtml('• Only a list')).toBe('<ul><li>Only a list</li></ul>');
 	});
 	it('read yes/no and dates', () => {
 		expect([yesNo('Yes'), yesNo(' no '), yesNo('Not applicable'), yesNo('maybe')]).toEqual([true, false, null, null]);
