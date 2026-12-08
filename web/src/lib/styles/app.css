@@ -245,3 +245,11 @@ html:not(.js) .has-sub:hover .site-nav__sub, html:not(.js) .has-sub:focus-within
 .feature-note .h3 { font-size: 20px; line-height: 26px; }
 .feature-note p { font-size: 17px; line-height: 26px; margin: 0; }
 .feature-note a { font-weight: 600; }
+
+/* Feature page logo: above the title on small screens, to the right of the text on wide ones */
+.feature-logo { flex: 0 0 auto; background: var(--surface); border-radius: var(--radius-sm); padding: 16px 20px; }
+.feature-logo img { display: block; width: 220px; height: auto; }
+@media (min-width: 1000px) {
+	.feature-logo { order: 2; margin-left: auto; }
+	.feature-logo img { width: 285px; }
+}
