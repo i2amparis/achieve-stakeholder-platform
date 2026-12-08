@@ -81,13 +81,15 @@ final class ProjectCopySeeder {
   /**
    * Feature pages: a tool or database with curated outputs (by source key, in order) and a
    * short note on the listed hubs. Created once; editors own the text afterwards. The CoAct
-   * summary is the CoAct team's wording; the second paragraph uses facts from the sheet.
+   * description is the CoAct team's wording.
    */
+  public const COACT_SECOND_PARAGRAPH = '<p>For each initiative, CoAct tracks core characteristics including its goals and activities, governance and institutional design, participating actors, and key thematic linkages. These linkages include connections to the Sustainable Development Goals (SDGs), priorities highlighted through the Global Stocktake under the Paris Agreement, and potential contributions to implementing the Kunming-Montreal Global Biodiversity Framework, especially where climate action is designed to also protect, restore, or improve nature. Initiatives in this latter category are captured under the integrated nature–climate action (INCA) subset.</p>';
+
   private const FEATURES = [
     'coact' => [
       'title' => 'The CoAct Database',
       'summary' => 'The CoAct Database captures over a decade of climate action by cooperative climate initiatives, in which governments, cities, businesses, civil society organisations and international bodies work together across borders and sectors.',
-      'body' => "<p>The CoAct Database is a platform that captures over a decade of climate action from cooperative climate initiatives (CCIs). It compiles information on collaborative efforts in which multiple actors, such as governments, cities, businesses, civil society organisations and international bodies, work together to advance climate action across borders and sectors.</p>\n<p>The database was formerly known as N-CID. ACHIEVE draws on it to study how CCIs develop and perform: for example, Section II of the Yearbook of Global Climate Action 2025 analyses 387 initiatives in the CoAct Database, in work by the ACHIEVE, BioCAM4 and CAMDA projects.</p>",
+      'body' => "<p>The CoAct Database is a platform that captures over a decade of climate action from cooperative climate initiatives (CCIs). It compiles information on collaborative efforts in which multiple actors, such as governments, cities, businesses, civil society organisations and international bodies, work together to advance climate action across borders and sectors.</p>\n" . self::COACT_SECOND_PARAGRAPH,
       'url' => 'https://globaldatalab.org/coact/',
       'link_text' => 'Explore the CoAct Database',
       'hubs' => ['ccis'],

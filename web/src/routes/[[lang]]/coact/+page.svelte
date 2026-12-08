@@ -1,6 +1,7 @@
 <script lang="ts">
 	import FeedbackPrompt from '#lib/components/FeedbackPrompt.svelte';
 	import OutputCard from '#lib/components/OutputCard.svelte';
+	import coactLogo from '#lib/assets/coact-logo.png';
 	import { href } from '#lib/i18n/locales.ts';
 	import type { PageProps } from './$types';
 
@@ -22,19 +23,22 @@
 				<li aria-current="page">{f.title}</li>
 			</ol>
 		</nav>
-		<div style="margin-top: 32px; max-width: 760px;">
-			<p class="eyebrow">Tracking climate action</p>
-			<h1 id="feature-title" class="title" style="margin-top: 4px;">{f.title}</h1>
-			{#if f.body}
-				<div class="lede prose" style="margin-top: 20px;">{@html f.body}</div>
-			{:else}
-				<p class="lede" style="margin-top: 20px;">{f.summary}</p>
-			{/if}
-			{#if f.url}
-				<p style="margin-top: 28px;">
-					<a class="ach-btn ach-btn-primary" href={f.url} rel="external">{f.linkText ?? 'Open the website'}<span class="visually-hidden"> (external website)</span></a>
-				</p>
-			{/if}
+		<div class="row" style="--row-gap: 24px; --col-gap: 56px; margin-top: 32px; align-items: flex-start;">
+			<div class="feature-logo"><img src={coactLogo} alt="CoAct: Tracking Action for Climate and Nature" width="285" height="138" /></div>
+			<div class="grow" style="max-width: 760px;">
+				<p class="eyebrow">Tracking climate action</p>
+				<h1 id="feature-title" class="title" style="margin-top: 4px;">{f.title}</h1>
+				{#if f.body}
+					<div class="lede prose" style="margin-top: 20px;">{@html f.body}</div>
+				{:else}
+					<p class="lede" style="margin-top: 20px;">{f.summary}</p>
+				{/if}
+				{#if f.url}
+					<p style="margin-top: 28px;">
+						<a class="ach-btn ach-btn-primary" href={f.url} rel="external">{f.linkText ?? 'Open the website'}<span class="visually-hidden"> (external website)</span></a>
+					</p>
+				{/if}
+			</div>
 		</div>
 	</div>
 </section>
