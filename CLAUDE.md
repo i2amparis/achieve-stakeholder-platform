@@ -90,7 +90,8 @@ glossary. Until then, roadmaps show as "in preparation".
 `/legal-notice`.
 
 Main menu: Home, Actor hubs (the five hubs as sub-items), Integrity principles, Library,
-Have your say, About. Roadmaps have no menu item (each hub links to its roadmap).
+Have your say, About. Roadmaps have no menu or footer item (each hub links to its roadmap). The footer's
+"Explore" column links to `/coact`.
 
 **Naming:** the `ccis` hub is "Cooperative climate initiatives" in titles, menus, cards and
 the home page. Use "CCIs" only in longer texts, after the full name has introduced it.

@@ -20,8 +20,8 @@
 					<ul aria-labelledby="f-explore">
 						<li><a href={h('/') + '#actors'}>Actor hubs</a></li>
 						<li><a href={h('/') + '#principles'}>Integrity principles</a></li>
-						<li><a href={h('/') + '#roadmaps'}>Roadmaps</a></li>
 						<li><a href={h('/library')}>Library</a></li>
+						<li><a href={h('/coact')}>The CoAct Database</a></li>
 					</ul>
 				</div>
 				<div>

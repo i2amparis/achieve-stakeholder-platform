@@ -17,7 +17,7 @@ Rules the model follows:
 
 Seven sections sit under Home: six in the main menu, in the order below, and Legal in the footer. Actor hubs come first because they are the main way in. Feature pages (such as `/coact`) are linked from the hubs, not from the menu.
 
-**Main menu (December 2026):** Home, Actor hubs (with the five hubs as sub-items), Integrity principles, Library, Have your say, About. Roadmaps have no menu item: each hub links to its roadmap.
+**Main menu (December 2026):** Home, Actor hubs (with the five hubs as sub-items), Integrity principles, Library, Have your say, About. Roadmaps have no menu or footer item: each hub links to its roadmap. The footer's "Explore" column links to `/coact`.
 
 &#91;embedded content: page tree · 7 sections under Home\]
 
