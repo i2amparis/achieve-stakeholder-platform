@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.taxonomy_term.actor.field_featured_outputs
     - field.field.taxonomy_term.actor.field_intro
     - field.field.taxonomy_term.actor.field_is_hub
     - field.field.taxonomy_term.actor.field_shown_in
@@ -20,6 +21,16 @@ content:
     weight: 0
     region: content
     settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_featured_outputs:
+    type: entity_reference_autocomplete
+    weight: 15
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
       size: 60
       placeholder: ''
     third_party_settings: {  }

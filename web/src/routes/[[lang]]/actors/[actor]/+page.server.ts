@@ -50,7 +50,7 @@ export const load: PageServerLoad = async ({ params, url, parent }) => {
 		return { value: a.slug, label: a.name, count, selected: on, href: viewHref({ actor: on ? [] : [a.slug] }) };
 	}).filter((c) => c.count > 0 || c.selected);
 
-	const shown = hubOrder(applyFilters(published, view), actor.slug);
+	const shown = hubOrder(applyFilters(published, view), actor.slug, actor.featured);
 	const all = url.searchParams.get('all') === '1';
 
 	// Key messages for this actor, grouped by the first principle of their output.

@@ -46,6 +46,14 @@ describe('Drupal config', () => {
 		expect(files).not.toContain('language.entity.pt-pt.yml');
 	});
 
+	it('lets each hub feature up to three outputs', () => {
+		expect(yml('field.storage.taxonomy_term.field_featured_outputs').cardinality).toBe(3);
+		const f = yml('field.field.taxonomy_term.actor.field_featured_outputs');
+		expect(f.settings.handler_settings.target_bundles).toEqual({ output: 'output' });
+		// Administrators set it; editors have no taxonomy administration (see the editor test).
+		expect(yml('user.role.editor').permissions).not.toContain('edit terms in actor');
+	});
+
 	it('keeps database settings out of the tracked settings.php', () => {
 		// The installer writes $databases into settings.php when it can; on a server that would
 		// override settings.local.php (and put credentials in a tracked file).
