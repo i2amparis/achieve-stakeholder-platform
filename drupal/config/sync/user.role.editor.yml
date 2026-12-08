@@ -5,6 +5,7 @@ dependencies:
   config:
     - filter.format.basic_html
     - media.type.infographic
+    - node.type.feature
     - node.type.output
     - node.type.roadmap
     - node.type.webinar
@@ -33,6 +34,7 @@ permissions:
   - 'create webinar content'
   - 'delete any webinar content'
   - 'delete unpublished achieve content'
+  - 'edit any feature content'
   - 'edit any infographic media'
   - 'edit any output content'
   - 'edit any roadmap content'

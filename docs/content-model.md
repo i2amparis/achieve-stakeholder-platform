@@ -15,7 +15,9 @@ Rules the model follows:
 
 ## Page tree
 
-Seven sections sit under Home: six in the main menu, in the order below, and Legal in the footer. Actor hubs come first because they are the main way in.
+Seven sections sit under Home: six in the main menu, in the order below, and Legal in the footer. Actor hubs come first because they are the main way in. Feature pages (such as `/coact`) are linked from the hubs, not from the menu.
+
+**Main menu (December 2026):** Home, Actor hubs (with the five hubs as sub-items), Integrity principles, Library, Have your say, About. Roadmaps have no menu item: each hub links to its roadmap.
 
 &#91;embedded content: page tree · 7 sections under Home\]
 
@@ -29,6 +31,7 @@ The table below gives each template's URL pattern, what it shows and which field
 | Principle page (×4) | `/principles/accountability`, `/justice-equity`, `/environmental-protection`, `/transformation` | Definition; its five dimensions as chips; outputs filtered to the principle, grouped by actor; feedback prompt | Output: `principles`, `dimensions`, `actors` |
 | Roadmaps overview | `/roadmaps` | Five roadmap cards with status (in preparation until 2027); how the roadmaps connect | Roadmap: status, summary |
 | Roadmap (×5) | `/roadmaps/<actor>` | The 10-section template: timeline, summary, audiences, context, integrity issues, barriers, enablers, recommendations, references, glossary | Roadmap type; references point to Outputs |
+| Feature page | `/coact` | A tool or database (the CoAct Database): description, link to it, curated related outputs in a set order, feedback prompt. A short description with a link appears near the top of the hubs it lists | Feature page type |
 | Library | `/library` | Search plus facets: actor, principle, dimension, output type, region, year, status | All Outputs |
 | Output page | `/library/<slug>` | Teaser, abstract, key messages by actor, visual with HTML text, link or DOI, citation, related items; feedback prompt | Output fields |
 | Have your say | `/have-your-say` | Three prompts: comment on our work, suggest research, share a challenge; then a thank-you page | Feedback prompts |
@@ -90,7 +93,7 @@ Import-only and EU-reporting columns stay out of the CMS or sit in a hidden admi
 
 | Term set | Values | Source |
 | --- | --- | --- |
-| Actor | Business, Cities, Regulators, Carbon markets, CCIs; Finance as a sixth actor with no hub (is\_hub = false, shown\_in = Business, CCIs): finance items keep their Business/CCIs tags, and Finance adds a filter chip on those two hubs | Tagging legend |
+| Actor | Business, Cities, Regulators, Carbon markets, Cooperative climate initiatives (sheet label "CCIs"; the acronym is used only in longer texts after the full name); Finance as a sixth actor with no hub (is\_hub = false, shown\_in = Business, Cooperative climate initiatives): finance items keep their Business/CCI tags, and Finance adds a filter chip on those two hubs | Tagging legend |
 | Principle | P1 Integrated accountability, P2 Justice and equity, P3 Environmental protection, P4 Low-carbon and resilient transformation | Tagging legend |
 | Dimension | 20 terms, 5 per principle, each tied to its parent principle | Tagging legend |
 | Region | Global, Europe, Latin America | Tagging legend |
@@ -122,7 +125,7 @@ Import-only and EU-reporting columns stay out of the CMS or sit in a hidden admi
 
 The actor tag decides where a visitor enters; the principle tag decides how they narrow down. Every hub and principle page is a saved library query, so each filtered view has its own shareable URL (`/library?actor=cities&principle=p2`).
 
-1. **Main menu.** "Who are you?" lists the five actors and opens `/actors/<slug>`.
+1. **Main menu.** "Actor hubs" lists the five hubs and opens `/actors/<slug>`.
 2. **Actor hub.** Lists every Output whose `actors` include the hub's actor. The hub's featured outputs (`featured_outputs` on the Actor, up to three, set by administrators) come first, in their set order; outputs where it is the *first* actor fill the remaining slots, newest first. With a filter chip active, only featured outputs that match it come first. The key-messages block pulls that actor's line from `actor_messages` across all outputs.
 3. **Principle chips on a hub.** P1–P4 filter the list in place and show counts. Picking a principle reveals its five dimension chips. Chips with no items are hidden, not greyed.
 4. **Principle page.** The inverse view: outputs tagged with the principle, grouped under the five actors, with dimension chips as the filter.
@@ -157,6 +160,7 @@ Each of the three streams in the Grant Agreement has a fixed home, and every pro
 | Actor hub, after the key messages | "What is the biggest integrity challenge your organisation faces right now?" | Share a challenge | Actor | Roadmap author for that actor (D4.6) |
 | Principle page, after the dimensions | "Which part of this principle is hardest to apply in practice?" | Share a challenge | Principle, selected dimension | Framework team (WP1) |
 | Roadmap page, under each recommendation (draft-for-comment phase, 2027) | "Could your organisation act on this, and by when?" | Comment on our work | Roadmap, section, recommendation | Roadmap author |
+| Feature page (`/coact`) | "What would you like to know about cooperative climate initiatives that the CoAct Database could help answer?" | Suggest research | Page and prompt | The partners behind the CoAct Database |
 | Library, below results and on "no results" | "Didn't find what you need? Suggest a topic." | Suggest research | Active filters | Task 4.2 team |
 | Home | Teaser with three buttons, one per stream | All three | Stream | — |
 | `/have-your-say` | Full form: stream, free text, optional actor type, region and country | All three | Everything the visitor chooses to give | Task 4.2 team, then routed |
@@ -242,6 +246,7 @@ and the agreed changes in "Data model as built" still apply; this is how they ma
 | Webinar | Content type `webinar` (`field_url`, `field_date`, `field_recording`) |
 | Roadmap | Content type `roadmap`, with Paragraphs `milestone`, `recommendation`, `glossary_term` |
 | Static pages | Content type `page` (`field_slug`, `field_body`) |
+| Feature page | Content type `feature` (`field_slug`, `field_summary` shown on the hubs, `field_body`, `field_url` with its link text, `field_references` = related outputs in order, `field_actors` = hubs that show it). Each needs its own route on the site (`/coact`). Editors may edit, not create or delete |
 | Feedback prompt | Content type `feedback_prompt` (title = question; `field_key`, `field_stream`, `field_placement`, `field_research_tasks`, `field_open_until`) |
 | Feedback response, community sign-up | Custom entities in the `achieve_feedback` module (not content types: no revisions, not in the API) |
 | Translations | Core content and config translation; English is the source; Spanish and Portuguese enabled for the text fields |

@@ -8,6 +8,14 @@ This project is developed with AI assistance (Claude Code). The instructions the
 works under are in [`CLAUDE.md`](../CLAUDE.md); commits it co-authored carry a
 `Co-Authored-By: Claude` line.
 
+- **2026-12-08: CoAct page, hub menu, and the full name for cooperative climate initiatives.**
+  New route `/coact` (approved by George) for the CoAct Database, built on a new content type
+  `feature` (description, external link, curated outputs, feedback prompt; a short note on the
+  hubs it lists, here Cooperative climate initiatives), so later tools reuse it with their own
+  route. The `ccis` actor is named "Cooperative climate initiatives" (titles, menus, cards, home
+  page); "CCIs" only in longer texts after the full name; the slug stays `ccis`. The main menu
+  gets "Actor hubs" with the five hubs as sub-items, and loses "Roadmaps" (each hub links to its
+  roadmap). Reason: consortium feedback (CoAct section) and George's review.
 - **2026-12-08: hubs can pin up to three featured outputs.** New Actor field
   `field_featured_outputs` (ordered, administrators only); pinned outputs come first on the hub,
   then the first-actor rule as before. Reason: consortium feedback asked to choose what each hub

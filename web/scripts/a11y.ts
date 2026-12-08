@@ -16,7 +16,7 @@ const BASE = process.env.BASE_URL ?? 'http://localhost:4173';
 // For a password-protected demo: DEMO_USER / DEMO_PASSWORD (HTTP basic auth).
 const httpCredentials = process.env.DEMO_PASSWORD ? { username: process.env.DEMO_USER ?? 'achieve', password: process.env.DEMO_PASSWORD } : undefined;
 const SHOTS = process.env.SCREENSHOT_DIR;
-const PAGES = ['/', '/actors/cities', '/library', '/library?actor=cities&principle=p2', '/library/d2-2', '/library/d3-6', '/have-your-say', '/have-your-say/thank-you?sent=1', '/principles'];
+const PAGES = ['/', '/actors/cities', '/actors/ccis', '/coact', '/library', '/library?actor=cities&principle=p2', '/library/d2-2', '/library/d3-6', '/have-your-say', '/have-your-say/thank-you?sent=1', '/principles'];
 const WIDTHS = { desktop: 1440, mobile: 390 };
 
 let failures = 0;
@@ -84,8 +84,24 @@ async function keyboardLibrary(page: Page) {
 	ok(`library: shareable URL ${new URL(page.url()).search}`);
 }
 
+// Keyboard: the "Actor hubs" menu opens with Enter, Escape closes it and returns focus.
+async function keyboardMenu(page: Page) {
+	await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+	const button = page.getByRole('button', { name: 'Actor hubs' });
+	await button.focus();
+	await page.keyboard.press('Enter');
+	(await button.getAttribute('aria-expanded')) === 'true' ? ok('menu: Enter opens the hub list') : fail('menu: hub list did not open');
+	await page.keyboard.press('Tab');
+	const first = await page.evaluate(() => document.activeElement?.textContent?.trim() ?? '');
+	first === 'Business' ? ok('menu: Tab moves into the hub list') : fail(`menu: focus on "${first}"`);
+	await page.keyboard.press('Escape');
+	const back = await button.evaluate((e) => e === document.activeElement);
+	(await button.getAttribute('aria-expanded')) === 'false' && back ? ok('menu: Escape closes it, focus back on the button') : fail('menu: Escape did not close it or return focus');
+}
+
 const kb = await browser.newPage({ viewport: { width: 1440, height: 900 }, httpCredentials });
 console.log('keyboard');
+await keyboardMenu(kb);
 await keyboardHub(kb);
 await keyboardLibrary(kb);
 await browser.close();

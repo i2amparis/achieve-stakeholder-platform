@@ -1,0 +1,25 @@
+uuid: f25dce00-0a11-4afb-9262-bb0e5603887e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_actors
+    - node.type.feature
+    - taxonomy.vocabulary.actor
+id: node.feature.field_actors
+field_name: field_actors
+entity_type: node
+bundle: feature
+label: 'Shown on hubs'
+description: 'The hubs that show the short description, near the top.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      actor: actor
+    auto_create: false
+field_type: entity_reference

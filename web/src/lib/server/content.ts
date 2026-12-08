@@ -271,3 +271,42 @@ export async function getPage(slug: string, locale: Locale = DEFAULT_LOCALE): Pr
 	const p = doc.data[0];
 	return p ? { title: p.attributes.title, body: safeHtml(text(p.attributes.field_body)) } : null;
 }
+
+// ---------------------------------------------------------------------------
+// Feature pages (a tool or database, e.g. /coact)
+// ---------------------------------------------------------------------------
+
+export interface Feature {
+	slug: string;
+	title: string;
+	summary: string;
+	body: string | null;
+	url: string | null;
+	linkText: string | null;
+	/** Output nids, in the editors' order. */
+	outputs: number[];
+	/** Hub slugs that show the summary. */
+	hubs: string[];
+}
+
+export async function getFeatures(locale: Locale = DEFAULT_LOCALE): Promise<Feature[]> {
+	const [doc, tax] = await Promise.all([read(`/node/feature${q({ 'page[limit]': 50, sort: 'title' })}`, prefix(locale)), taxonomyIndex(locale)]);
+	const actorOf = new Map(tax.actors.map((a) => [a.id, a.slug]));
+	return doc.data.map((f) => {
+		const link = f.attributes.field_url as { uri?: string; title?: string } | null;
+		return {
+			slug: f.attributes.field_slug,
+			title: f.attributes.title,
+			summary: f.attributes.field_summary ?? '',
+			body: safeHtml(text(f.attributes.field_body)),
+			url: link?.uri && /^https?:\/\//.test(link.uri) ? link.uri : null,
+			linkText: link?.title || null,
+			outputs: relTargetIds(f, 'field_references'),
+			hubs: relTargetIds(f, 'field_actors').map((id) => actorOf.get(id)).filter((s): s is string => !!s)
+		};
+	});
+}
+
+export async function getFeature(slug: string, locale: Locale = DEFAULT_LOCALE): Promise<Feature | null> {
+	return (await getFeatures(locale)).find((f) => f.slug === slug) ?? null;
+}

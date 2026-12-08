@@ -1,0 +1,19 @@
+uuid: 1e74e1ac-3562-4219-8f3e-7860afd35c4e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_slug
+    - node.type.feature
+id: node.feature.field_slug
+field_name: field_slug
+entity_type: node
+bundle: feature
+label: Slug
+description: 'The page address, e.g. "coact" for /coact. Each feature page needs its own route on the website: ask the developers before adding one.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,23 @@
+uuid: 577f40ed-2b5f-40e6-83f3-1dec4896bb74
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_url
+    - node.type.feature
+  module:
+    - link
+id: node.feature.field_url
+field_name: field_url
+entity_type: node
+bundle: feature
+label: 'External link'
+description: 'The tool or database itself. The link text is the button label, e.g. "Explore the CoAct Database".'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 16
+field_type: link

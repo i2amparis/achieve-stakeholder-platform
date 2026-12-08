@@ -27,6 +27,7 @@ final class ProjectCopySeeder {
     ['library', 'library', 'suggest_research', "Didn't find what you need? Suggest a topic.", 1],
     ['home', 'home', 'all', 'Tell us what works, what is missing, and where integrity is hardest in practice.', 1],
     ['have_your_say', 'have_your_say', 'all', 'What would you like to do?', 1],
+    ['coact', 'feature_page', 'suggest_research', 'What would you like to know about cooperative climate initiatives that the CoAct Database could help answer?', 1],
   ];
 
   /** Short public descriptions of the hubs (home tiles), from the platform screens. */
@@ -74,6 +75,30 @@ final class ProjectCopySeeder {
       'achieving-high-integrity-cooperative-climate-initiatives',
       'yearbook-of-global-climate-action-2025-marrakech-partnership-for-global-climate-action',
       'ten-years-of-global-climate-action-insights-from-the-coact-database',
+    ],
+  ];
+
+  /**
+   * Feature pages: a tool or database with curated outputs (by source key, in order) and a
+   * short note on the listed hubs. Created once; editors own the text afterwards. The CoAct
+   * summary is the CoAct team's wording; the second paragraph uses facts from the sheet.
+   */
+  private const FEATURES = [
+    'coact' => [
+      'title' => 'The CoAct Database',
+      'summary' => 'The CoAct Database captures over a decade of climate action by cooperative climate initiatives, in which governments, cities, businesses, civil society organisations and international bodies work together across borders and sectors.',
+      'body' => "<p>The CoAct Database is a platform that captures over a decade of climate action from cooperative climate initiatives (CCIs). It compiles information on collaborative efforts in which multiple actors, such as governments, cities, businesses, civil society organisations and international bodies, work together to advance climate action across borders and sectors.</p>\n<p>The database was formerly known as N-CID. ACHIEVE draws on it to study how CCIs develop and perform: for example, Section II of the Yearbook of Global Climate Action 2025 analyses 387 initiatives in the CoAct Database, in work by the ACHIEVE, BioCAM4 and CAMDA projects.</p>",
+      'url' => 'https://globaldatalab.org/coact/',
+      'link_text' => 'Explore the CoAct Database',
+      'hubs' => ['ccis'],
+      'outputs' => [
+        'ten-years-of-global-climate-action-insights-from-the-coact-database',
+        'yearbook-of-global-climate-action-2025-marrakech-partnership-for-global-climate-action',
+        'd1.3',
+        'd3.4',
+        'oxford-climate-policy-monitor-2024-annual-review',
+        'net-zero-stocktake-2025',
+      ],
     ],
   ];
 
@@ -151,6 +176,37 @@ final class ProjectCopySeeder {
       if ($changed) {
         $actor->save();
       }
+    }
+
+    foreach (self::FEATURES as $slug => $f) {
+      if ($nodes->loadByProperties(['type' => 'feature', 'field_slug' => $slug])) {
+        continue;
+      }
+      $outputs = [];
+      foreach ($f['outputs'] as $key) {
+        $found = $nodes->loadByProperties(['type' => 'output', 'field_source_key' => $key]);
+        if ($found) {
+          $outputs[] = (int) reset($found)->id();
+        }
+      }
+      $hubs = [];
+      foreach ($f['hubs'] as $hub) {
+        $found = $terms->loadByProperties(['vid' => 'actor', 'field_slug' => $hub]);
+        if ($found) {
+          $hubs[] = (int) reset($found)->id();
+        }
+      }
+      // Outputs or hubs not imported yet: try again on the next run.
+      if (count($outputs) < count($f['outputs']) || count($hubs) < count($f['hubs'])) {
+        continue;
+      }
+      $nodes->create([
+        'type' => 'feature', 'title' => $f['title'], 'field_slug' => $slug, 'field_summary' => $f['summary'],
+        'field_body' => ['value' => $f['body'], 'format' => 'basic_html'],
+        'field_url' => ['uri' => $f['url'], 'title' => $f['link_text']],
+        'field_references' => $outputs, 'field_actors' => $hubs, 'status' => 1, 'uid' => 1,
+      ])->save();
+      $created[] = "feature page $slug";
     }
     return ['created' => $created, 'filled' => $filled];
   }

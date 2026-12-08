@@ -35,6 +35,9 @@ settings:
     -
       value: have_your_say
       label: 'Have your say'
+    -
+      value: feature_page
+      label: 'Feature page'
   allowed_values_function: ''
 module: options
 locked: false

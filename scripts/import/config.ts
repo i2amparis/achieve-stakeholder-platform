@@ -93,7 +93,7 @@ export const ACTORS = [
 	{ label: 'Cities', slug: 'cities', name: 'Cities', is_hub: true },
 	{ label: 'Regulators', slug: 'regulators', name: 'Regulators', is_hub: true },
 	{ label: 'Carbon markets', slug: 'carbon-markets', name: 'Carbon markets', is_hub: true },
-	{ label: 'CCIs', slug: 'ccis', name: 'CCIs', is_hub: true },
+	{ label: 'CCIs', slug: 'ccis', name: 'Cooperative climate initiatives', is_hub: true },
 	{ label: 'Finance', slug: 'finance', name: 'Finance', is_hub: false, shown_in: ['business', 'ccis'] }
 ];
 

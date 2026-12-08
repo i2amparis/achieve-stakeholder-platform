@@ -13,7 +13,7 @@
 	const locale = $derived(localeOfPath(page.url.pathname));
 </script>
 
-<SiteHeader {locale} />
+<SiteHeader {locale} hubs={page.data.hubs ?? []} />
 <main id="main" tabindex="-1">
 	{@render children()}
 </main>
