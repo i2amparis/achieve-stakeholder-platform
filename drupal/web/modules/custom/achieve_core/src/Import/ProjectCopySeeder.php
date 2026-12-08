@@ -45,33 +45,35 @@ final class ProjectCopySeeder {
 
   /**
    * First selection of featured outputs per hub (December 2026), in order, by source key:
-   * major deliverables and scientific publications for which the hub is a main actor.
+   * policy briefs and high-level reports for which the hub is a main actor (consortium
+   * feedback: lead with the most accessible outputs). Cities has only two, so its third
+   * slot is D3.4, the cities data products.
    */
   private const HUB_FEATURED = [
     'business' => [
-      'd1.3',
-      'assessing-and-validating-corporate-low-carbon-transition-strategies-a-comparative-analysis-of-approaches-and-methodologies',
-      'd2.4',
+      'net-zero-stocktake-2025',
+      'fixing-the-broken-governance-chain-aligning-private-finance-with-the-paris-agreement',
+      'oxford-principles-for-responsible-use-of-article-6',
     ],
     'cities' => [
+      'bridging-levels-advancing-climate-action-through-multilevel-governance-and-local-leadership',
+      'net-zero-stocktake-2025',
       'd3.4',
-      'carbon-offsetting-in-city-climate-action-role-determinants-and-characteristics',
-      'd1.1',
     ],
     'regulators' => [
-      'd1.4',
-      'supporting-the-paris-agreement-through-international-cooperation-potential-contributions-institutional-robustness-and-progress-of-glasgow-climate-initiatives',
-      'assessing-the-robustness-of-the-action-agendas-of-the-rio-conventions',
+      'using-international-carbon-credits-towards-the-eu-2040-climate-target',
+      'bridging-levels-advancing-climate-action-through-multilevel-governance-and-local-leadership',
+      'fixing-the-broken-governance-chain-aligning-private-finance-with-the-paris-agreement',
     ],
     'carbon-markets' => [
-      'd2.2',
-      'carbon-offsetting-in-city-climate-action-role-determinants-and-characteristics',
+      'using-international-carbon-credits-towards-the-eu-2040-climate-target',
+      'oxford-principles-for-responsible-use-of-article-6',
       'application-of-the-ccqi-methodology-for-assessing-the-quality-of-carbon-credits',
     ],
     'ccis' => [
-      'd1.1',
-      'd2.4',
-      'supporting-the-paris-agreement-through-international-cooperation-potential-contributions-institutional-robustness-and-progress-of-glasgow-climate-initiatives',
+      'achieving-high-integrity-cooperative-climate-initiatives',
+      'yearbook-of-global-climate-action-2025-marrakech-partnership-for-global-climate-action',
+      'ten-years-of-global-climate-action-insights-from-the-coact-database',
     ],
   ];
 

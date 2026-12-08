@@ -11,9 +11,9 @@ works under are in [`CLAUDE.md`](../CLAUDE.md); commits it co-authored carry a
 - **2026-12-08: hubs can pin up to three featured outputs.** New Actor field
   `field_featured_outputs` (ordered, administrators only); pinned outputs come first on the hub,
   then the first-actor rule as before. Reason: consortium feedback asked to choose what each hub
-  highlights. First selection (seeded once by `drush achieve:seed`): major deliverables and
-  scientific publications for which the hub is a main actor. A per-hub preferred output type
-  (e.g. policy briefs on Regulators) was considered and left out for now.
+  highlights. First selection (seeded once by `drush achieve:seed`): policy briefs and
+  high-level reports for which the hub is a main actor, as the consortium suggested. A per-hub
+  preferred output type (e.g. policy briefs on Regulators) was considered and left out for now.
 - **2026-11-13: deployment on Hostinger web hosting by script and GitHub.** Drupal is a
   checkout of `main` on the PHP site, updated with `drupal/scripts/hostinger.sh` (secrets are
   generated on the server and never leave it); the SvelteKit site is a Hostinger Node.js web
